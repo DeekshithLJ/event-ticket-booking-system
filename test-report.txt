@@ -1,0 +1,23 @@
+
+ RUN  v3.2.7 /home/claude/etb/backend
+      Coverage enabled with v8
+
+ ✓ tests/api.test.ts (13 tests) 987ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:54:55
+   Duration  1.64s (transform 113ms, setup 0ms, collect 307ms, tests 987ms, environment 0ms, prepare 102ms)
+
+ % Coverage report from v8
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |   95.56 |    85.45 |     100 |   95.56 |                   
+ app.ts      |     100 |      100 |     100 |     100 |                   
+ auth.ts     |     100 |      100 |     100 |     100 |                   
+ bookings.ts |     100 |    88.88 |     100 |     100 | 17,33             
+ db.ts       |     100 |      100 |     100 |     100 |                   
+ events.ts   |   97.91 |    81.81 |     100 |   97.91 | 34                
+ http.ts     |   81.81 |    80.95 |     100 |   81.81 | 34-39             
+-------------|---------|----------|---------|---------|-------------------
