@@ -1,23 +1,47 @@
+StagePass validation report
+==========================
 
- RUN  v3.2.7 /home/claude/etb/backend
-      Coverage enabled with v8
+Verification was run in the current local Windows workspace. This report records
+only commands and workflows actually executed; it is not evidence of earlier TDD
+history or a substitute for authentic assessment artifacts.
 
- ✓ tests/api.test.ts (13 tests) 987ms
+Backend
+-------
+- `npm test`: PASS — 1 test file, 19 tests.
+- `npm run typecheck`: PASS.
+- `npm run build`: PASS.
+- `npm audit --audit-level=low`: PASS — 0 vulnerabilities.
+- Prisma client generation: PASS (Prisma 7.10.1).
+- PostgreSQL health endpoint: PASS — database connected.
+- Live catalog API: PASS — 10 events and 6 categories returned.
 
- Test Files  1 passed (1)
-      Tests  13 passed (13)
-   Start at  15:54:55
-   Duration  1.64s (transform 113ms, setup 0ms, collect 307ms, tests 987ms, environment 0ms, prepare 102ms)
+Frontend
+--------
+- `npm test`: PASS — 1 test file, 9 tests.
+- `npm run typecheck`: PASS.
+- `npm run lint`: PASS.
+- `npm run build`: PASS — production Vite bundle created.
+- `npm audit --audit-level=low`: PASS — 0 vulnerabilities.
 
- % Coverage report from v8
--------------|---------|----------|---------|---------|-------------------
-File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
--------------|---------|----------|---------|---------|-------------------
-All files    |   95.56 |    85.45 |     100 |   95.56 |                   
- app.ts      |     100 |      100 |     100 |     100 |                   
- auth.ts     |     100 |      100 |     100 |     100 |                   
- bookings.ts |     100 |    88.88 |     100 |     100 | 17,33             
- db.ts       |     100 |      100 |     100 |     100 |                   
- events.ts   |   97.91 |    81.81 |     100 |   97.91 | 34                
- http.ts     |   81.81 |    80.95 |     100 |   81.81 | 34-39             
--------------|---------|----------|---------|---------|-------------------
+Live browser smoke checks
+-------------------------
+- Home page loaded categories and upcoming events from the API.
+- Registration and subsequent login succeeded for a disposable test account.
+- Event catalog category filtering and event details worked.
+- One ticket was booked and confirmed; My Bookings showed the reservation.
+- Cancellation succeeded and the event inventory returned to 50 available seats.
+- Sign-out returned to the login screen.
+- A signed-in non-admin was denied access to the admin console.
+- API integration tests cover admin access, event create/update/delete, seat
+  additions, statistics, booking ownership, cancellation, and concurrency.
+
+Security and submission notes
+-----------------------------
+- Both npm dependency audits reported zero vulnerabilities.
+- Local `.env` files are ignored and were not found in Git tracking; `.env.example`
+  files contain placeholders rather than actual credentials.
+- This repository's existing Git history contains an old demo password. Removing
+  it from the current tree does not remove it from history; decide how to handle
+  that history before publishing.
+- Genuine screenshots and AI conversation exports are not present. Do not invent
+  or reconstruct them; add authentic artifacts if required by the assessment.

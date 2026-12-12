@@ -4,7 +4,6 @@ generator client {
 }
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 enum Role {
   ADMIN
@@ -30,9 +29,12 @@ model Event {
   name           String
   venue          String
   category       String
+  description    String?
+  imageUrl       String?
   eventDate      DateTime
   price          Decimal   @db.Decimal(10, 2)
   availableSeats Int
+  totalSeats     Int?
   bookings       Booking[]
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
@@ -52,4 +54,5 @@ model Booking {
   event      Event         @relation(fields: [eventId], references: [id])
   @@index([userId])
   @@index([eventId])
+  @@index([status])
 }
